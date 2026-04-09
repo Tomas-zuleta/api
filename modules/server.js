@@ -24,9 +24,6 @@ class Server {
         // Define la ruta base para usuarios
         this.usuariosPath = '/api/usuarios';
 
-        // Define la ruta base para autenticación
-        this.authPath = '/api/auth';
-
         // Llama a los middlewares
         this.middlewares();
 
@@ -62,10 +59,6 @@ class Server {
         // Todas las rutas que empiecen con /api/usuarios
         // serán manejadas por el archivo routes/usuarios.js
         this.app.use(this.usuariosPath, require('../routes/usuarios'));
-
-        // Todas las rutas que empiecen con /api/auth
-        // serán manejadas por el archivo routes/auth.js
-        this.app.use(this.authPath, require('../routes/auth'));
     }
 
     // Conexión a la base de datos
