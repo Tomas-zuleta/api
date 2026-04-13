@@ -1,52 +1,57 @@
-// Sexto 6
-// Importa Schema y model desde mongoose
-// Schema define la estructura de los datos
-// model crea el modelo que se usará para interactuar con la base de datos
+
 const { Schema, model } = require('mongoose');
 
-// Define la estructura del documento Usuario
 const UsuarioSchema = Schema({
 
-    // Campo: nombre del estudiante
-    nombreestudiante: {
-        type: String, // Tipo de dato: texto
-        required: [true, 'El nombre es obligatorio'] // Campo obligatorio con mensaje personalizado
-    },
-
-    // Campo: apellido del estudiante
-    apellidoestudiante: {
+    codigocliente: {
         type: String,
-        required: [true, 'El apellido es obligatorio'],
+        required: [true, 'El codigo es obligatorio']
     },
 
-    // Campo: programa académico
-    programa: {
+    nombre: {
         type: String,
-        required: true, // Obligatorio
-        enum: ['programacion', 'educacionfisica'] // Solo permite estos valores
+        required: [true, 'El nombre es obligatorio']
     },
 
-    // Campo: semestre
-    semestre: {
-        type: Number,
-        required: true,
-        enum: [1, 2] // Solo permite estos números
-    },
-
-    // Campo: dirección
-    direccionestudiante: {
+    apellido: {
         type: String,
-        default: true, // Valor por defecto (esto está mal, debería ser un string)
-        required: [true, 'la direccion es obligatoria']
     },
 
-    // Campo: teléfono
-    telefonoestudiante: {
+    direccion: {
         type: String,
-        required: [true, 'el telefono es obligatorio']
+
     },
+
+    codigo: {
+        type: String,
+        required: [true, 'El codigo es obligatorio']
+    },
+
+    ciudad: {
+        type: String,
+        required: [true, 'La ciudad es obligatoria']
+    },
+
+    provincia: {
+        type: String,
+
+    },
+
+    telefono: {
+        type: String,
+        required: [true, 'El telefono es obligatorio']
+    },
+
+    email: {
+        type: String,
+        required: [true, 'El email es obligatorio']
+    },
+
+    password: {
+        type: String,
+        required: [true, 'La contraseña es obligatoria']
+    }
+
 });
 
-// Exporta el modelo "Usuario"
-// MongoDB creará automáticamente la colección "usuarios"
 module.exports = model('Usuario', UsuarioSchema);
